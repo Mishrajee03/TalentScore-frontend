@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentScore Engine Cockpit System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="logo-area"><h2>🏆 TalentScore</h2></div>
+        <div class="role-selector-box">
+            <label for="activeRoleSession">Switch Current UI View Context Mode:</label>
+            <select id="activeRoleSession" onchange="toggleViewContext()">
+                <option value="ADMIN">🛡️ System Administrator Console</option>
+                <option value="USER">👤 Employee Dashboard Profile</option>
+            </select>
+        </div>
+        <div class="user-scope-input" id="userScopeInputBox" style="display:none; margin-top:1rem;">
+            <label for="viewUserId">Simulated Employee Login ID:</label>
+            <input type="number" id="viewUserId" value="2" min="1" onchange="loadUserContextDashboard()">
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div id="adminWorkspaceStage" class="view-stage">
+            <h1>Enterprise Administration Command Center</h1>
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <h3 id="formTitle">Onboard / Edit Candidate Profile</h3>
+                    <form id="adminEmpForm">
+                        <input type="hidden" id="editEmpId" value="">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="empName" required></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" id="empEmail" required></div>
+                        <div class="form-group"><label>Engineering Specialty Track</label><input type="text" id="empRole" required></div>
+                        <div class="form-group">
+                            <label>Privilege Tier Classification</label>
+                            <select id="empRoleType"><option value="USER">USER - Standard Staff</option><option value="ADMIN">ADMIN - Platform Control</option></select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="empFormBtn">Onboard Corporate Asset</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEmployeeForm()" style="display:none; margin-top:0.5rem;" id="empResetBtn">Cancel Edit Changes</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <h3 id="entryFormTitle">Log / Modify Performance Metric</h3>
+                    <form id="adminEntryForm">
+                        <input type="hidden" id="editEntryId" value="">
+                        <div class="form-group"><label>Target Employee Profile ID Reference</label><input type="number" id="entryEmpId" min="1" required></div>
+                        <div class="form-group"><label>Credit Allocation Value</label><input type="number" id="entryPoints" min="-100" max="100" required></div>
+                        <div class="form-group">
+                            <label>Target Evaluation Operational Segment Node Track</label>
+                            <select id="entryCategory"><option value="TECHNICAL">💻 Technical Execution</option><option value="DELIVERY">🚀 Delivery Speed</option><option value="COLLABORATION">🤝 Collaboration</option></select>
+                        </div>
+                        <div class="form-group"><label>Compliance Logging Audit Trail Reason</label><input type="text" id="entryReason" required></div>
+                        <button type="submit" class="btn btn-primary" style="background:#818cf8;" id="entryFormBtn">Commit Evaluation Points</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetEntryForm()" style="display:none; margin-top:0.5rem;" id="entryResetBtn">Cancel Edit Updates</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="glass-card table-section-margin">
+                <h3>Active Corporate Candidate Operational Pool System Roster Management Grid</h3>
+                <div class="overflow-scroll-wrapper"><table id="adminEmpGrid"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Specialty</th><th>Tier</th><th>Aggregate Valuation Score Balance</th><th>Action Pipeline</th></tr></thead><tbody></tbody></table></div>
+            </div>
+            <div class="glass-card table-section-margin">
+                <h3>Historical Master Append-Only Transaction Performance Audit Ledger Journal</h3>
+                <div class="overflow-scroll-wrapper"><table id="adminLedgerGrid"><thead><tr><th>Tx ID</th><th>Emp ID</th><th>Target Profile</th><th>Metric Allocation</th><th>Classification Context Segment</th><th>Audit Reason Justification</th><th>Action Context</th></tr></thead><tbody></tbody></table></div>
+            </div>
+        </div>
+
+        <div id="userWorkspaceStage" class="view-stage" style="display:none;">
+            <h1 id="userDashboardHeading">Personal Corporate Identity Analytics Evaluation Hub</h1>
+            <div class="dashboard-grid">
+                <div class="glass-card" id="userCardMetadataMeta"><h3>Profile Metadata Matrix Context</h3><p id="userContextName"></p><p id="userContextEmail"></p><p id="userContextRole"></p></div>
+                <div class="glass-card score-epicenter-box" style="display:flex; flex-direction:column; justify-content:center; align-items:center; background:rgba(99,102,241,0.15);">
+                    <span style="font-size:0.8rem; text-transform:uppercase; color:#94a3b8; letter-spacing:1px;">Verified Balance Valuation Core Score</span>
+                    <h2 style="font-size:4rem; color:#818cf8; margin:0.5rem 0;" id="userContextScoreBadge">0.00</h2>
+                    <span style="font-size:0.75rem; color:#10b981; font-weight:600; text-transform:uppercase;">Platform System Authenticated</span>
+                </div>
+            </div>
+            <div class="glass-card table-section-margin">
+                <h3>Personal Performance Evaluation Milestone Node Records</h3>
+                <div class="overflow-scroll-wrapper"><table id="userIndividualPerformanceGrid"><thead><tr><th>Transaction Identifier</th><th>Points Allocation Weight</th><th>Category Segment Vector</th><th>Justification Mapping Record Log</th></tr></thead><tbody></tbody></table></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
