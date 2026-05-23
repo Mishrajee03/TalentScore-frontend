@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://your-backend-name.onrender.com/api";
+const API_BASE_URL = "https://talentscore-backend.onrender.com";
 
 function toggleViewContext() {
     const contextType = document.getElementById("activeRoleSession").value;
